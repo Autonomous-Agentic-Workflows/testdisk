@@ -1,47 +1,85 @@
-**TestDisk** checks the partition and boot sectors of your disks.
-It is very useful in recovering lost partitions.
+# TestDisk and PhotoRec
 
-It works with:
+TestDisk and PhotoRec are open-source data recovery tools for partition repair and file recovery. TestDisk focuses on lost partitions and boot-sector repair; PhotoRec recovers files by scanning storage media for known file signatures.
 
-- DOS/Windows FAT12, FAT16 and FAT32
-- NTFS (Windows NT/2K/XP)
-- Linux Ext2 and Ext3
-- BeFS (BeOS)
-- BSD disklabel (FreeBSD/OpenBSD/NetBSD)
-- CramFS (Compressed File System)
-- HFS and HFS+, Hierarchical File System
-- JFS, IBM's Journaled File System
-- Linux Raid
-- Linux Swap (versions 1 and 2)
-- LVM and LVM2, Linux Logical Volume Manager
-- Netware NSS
-- ReiserFS 3.5, 3.6 and 4
-- Sun Solaris i386 disklabel
-- UFS and UFS2 (Sun/BSD/...)
-- XFS, SGI's Journaled File System
+## Purpose
 
-**PhotoRec** is file data recovery software designed to recover
-lost pictures from digital camera memory or even hard disks.
-It has been extended to search also for non audio/video headers.
+This repository provides the TestDisk, PhotoRec, QPhotoRec, and fidentify source tree for forensic and recovery-support workflows. It is maintained in the Autonomous Agentic Workflows organization as a public utility dependency for disk, image, and storage recovery operations.
 
-The whole list of file formats recovered by PhotoRec contains
-[more than 480 file extensions](https://www.cgsecurity.org/wiki/File_Formats_Recovered_By_PhotoRec) (about 300 file families).
+## Installation and setup
 
-TestDisk and PhotoRec run on:
+Prefer packaged releases when you only need the tools. Build from source when you are developing, auditing, or integrating the recovery utilities.
 
-- DOS, Win 9x
-- Windows
-- Linux
-- FreeBSD, NetBSD, OpenBSD
-- SunOS
+Common Linux build dependencies include:
 
-Both are licensed under the GNU General Public License.
+- C compiler and build tools
+- `autoconf` / `automake`
+- `pkg-config`
+- ncurses development headers
+- optional libraries for ext2/ext3/ext4, EWF, iconv, JPEG, NTFS, zlib, and Qt/QPhotoRec support
 
-See the [latest documentation](https://github.com/cgsecurity/testdisk_documentation)
-To build from source, read [INSTALL](INSTALL).
+Debian/Ubuntu example:
 
-Christophe GRENIER
-[grenier@cgsecurity.org](mailto:grenier@cgsecurity.org)
-[https://www.cgsecurity.org/](https://www.cgsecurity.org/)
+```bash
+sudo apt-get update
+sudo apt-get install build-essential libncurses5-dev libncursesw5-dev ntfs-3g-dev libjpeg-dev uuid-dev zlib1g-dev qtbase5-dev qttools5-dev-tools pkg-config dh-autoreconf git
+```
 
-[![Build Status](https://travis-ci.org/cgsecurity/testdisk.svg?branch=master)](https://travis-ci.org/cgsecurity/testdisk)
+Generate the configure script and build:
+
+```bash
+mkdir -p config
+autoreconf --install -W all -I config
+./configure
+make
+```
+
+Optional install step:
+
+```bash
+sudo make install
+```
+
+## Usage examples
+
+Run TestDisk interactively:
+
+```bash
+./src/testdisk
+```
+
+Run PhotoRec interactively:
+
+```bash
+./src/photorec
+```
+
+Identify recoverable file formats in a path:
+
+```bash
+./src/fidentify /path/to/file-or-directory
+```
+
+Review bundled documentation before operating on valuable media:
+
+- `documentation.html`
+- `INSTALL`
+- manpage templates under `man/`
+
+For recovery work, image the source disk first and operate on the image whenever possible.
+
+## Contributing
+
+1. Branch from the default branch.
+2. Keep changes scoped to one tool, file format, platform build fix, or documentation update.
+3. Build the affected binaries locally and note the platform used for validation.
+4. Do not commit recovered private data, disk images, credentials, wallet secrets, or personally identifiable files.
+5. Open a pull request with a concise summary and test/build notes.
+
+## Organization
+
+Part of [Autonomous Agentic Workflows](https://github.com/Autonomous-Agentic-Workflows), a collection of public utilities, skills, and recovery-support tooling for autonomous agent workflows.
+
+## License
+
+See [COPYING](COPYING), [AUTHORS](AUTHORS), and [THANKS](THANKS).
