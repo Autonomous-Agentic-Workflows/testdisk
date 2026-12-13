@@ -1,5 +1,9 @@
 > Imported copy of [cgsecurity/testdisk](https://github.com/cgsecurity/testdisk) by cgsecurity, kept for reference.
 
+> Fork maintained by Conor Gomes / 208 Fence and Gate LLC.
+
+License: GPL-2.0, see COPYING.
+
 # TestDisk and PhotoRec
 
 TestDisk and PhotoRec are open-source data recovery tools for partition repair and file recovery. TestDisk focuses on lost partitions and boot-sector repair; PhotoRec recovers files by scanning storage media for known file signatures.
